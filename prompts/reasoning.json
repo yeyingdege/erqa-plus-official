@@ -1,0 +1,62 @@
+{
+  "Embodied_VQA_Reasoning_Types": {
+    "Perceptual_Reasoning": {
+      "Definition": "Understanding what is seen — identifying objects, spatial relations, and temporal dynamics in the environment.",
+      "Subtypes": {
+        "Object_Reasoning": "Recognizing and reasoning about objects and their physical or functional properties.",
+        "Spatial_Reasoning": "Understanding geometric and positional relations among entities in the scene.",
+        "Temporal_Reasoning": "Reasoning over time — understanding event sequences, motion, and causal effects."
+      }
+    },
+    "Action_Centric_Reasoning": {
+      "Definition": "Inferring actions, goals, and task procedures from observed or planned behaviors.",
+      "Subtypes": {
+        "Action_Recognition": "Identifying manipulation or motion actions performed by humans or robots.",
+        "Intention_Reasoning": "Inferring underlying goals or future actions from current behavior.",
+        "Procedural_Reasoning": "Understanding multi-step tasks and determining correct action sequences."
+      }
+    },
+    "Social_and_Interaction_Reasoning": {
+      "Definition": "Interpreting human roles, attention, and cooperative intentions during interaction.",
+      "Subtypes": {
+        "Attention_and_Role_Understanding": "Inferring human focus or leadership roles from gaze and gestures."}
+    },
+    "Navigation_and_Environmental_Reasoning": {
+      "Definition": "Understanding spatial layouts, obstacles, and paths for safe movement and interaction.",
+      "Subtypes": {
+        "Layout_Understanding": "Mapping and reasoning about spatial structure or object-scene relationships.",
+        "Path_Planning": "Determining feasible routes and avoiding collisions in navigation."
+      }
+    },
+    "Contextual_and_Commonsense_Reasoning": {
+      "Definition": "Using functional, environmental, and commonsense knowledge to interpret scenes or predict plausible events.",
+      "Subtypes": {
+        "Functional_Context": "Inferring the functional purpose of areas or objects in context.",
+        "Plausible_Event_Prediction": "Reasoning about likely outcomes or cause-effect relations.",
+        "World_Knowledge_Grounding": "Applying commonsense knowledge to interpret visual situations."
+      }
+    }
+  },
+  "Reasoning_Causal_Relations": {
+    "Perceptual_Reasoning": {
+      "Supports": ["Action_Centric_Reasoning", "Navigation_and_Environmental_Reasoning", "Social_and_Interaction_Reasoning", "Contextual_and_Commonsense_Reasoning"],
+      "Depends_On": []
+    },
+    "Action_Centric_Reasoning": {
+      "Supports": ["Procedural_Reasoning", "Contextual_and_Commonsense_Reasoning"],
+      "Depends_On": ["Perceptual_Reasoning", "Social_and_Interaction_Reasoning", "Navigation_and_Environmental_Reasoning"]
+    },
+    "Social_and_Interaction_Reasoning": {
+      "Supports": ["Action_Centric_Reasoning", "Contextual_and_Commonsense_Reasoning"],
+      "Depends_On": ["Perceptual_Reasoning"]
+    },
+    "Navigation_and_Environmental_Reasoning": {
+      "Supports": ["Action_Centric_Reasoning"],
+      "Depends_On": ["Perceptual_Reasoning", "Contextual_and_Commonsense_Reasoning"]
+    },
+    "Contextual_and_Commonsense_Reasoning": {
+      "Supports": ["Perceptual_Reasoning", "Action_Centric_Reasoning", "Social_and_Interaction_Reasoning", "Navigation_and_Environmental_Reasoning"],
+      "Depends_On": []
+    }
+  }
+}

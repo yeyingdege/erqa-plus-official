@@ -1,0 +1,12 @@
+*.pyc
+__pycache__/
+.vscode
+
+data/images
+data/add_imgs
+data/gpt*
+data/.cache*
+data/gemini*
+data/qwen*
+keys.txt
+output
